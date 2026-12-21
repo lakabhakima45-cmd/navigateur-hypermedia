@@ -1,0 +1,26 @@
+{
+  "name": "navigateur-hypermedia",
+  "version": "1.0.0",
+  "description": "Navigateur web simple réalisé en JavaScript avec Electron",
+  "main": "main.js",
+  "author": "Hakima Lakab",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "fr.paris8.navigateur",
+    "productName": "Navigateur Hypermedia",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

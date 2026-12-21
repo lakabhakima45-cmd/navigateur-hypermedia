@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; script-src 'self'">
+  <title>Navigateur Hypermédia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="sombre">
+
+  <header id="barre-onglets">
+    <div id="onglets"></div>
+    <button id="btn-nouvel-onglet" class="icone petite" title="Nouvel onglet (Ctrl+T)" data-icone="plus"></button>
+  </header>
+
+  <nav id="barre-outils">
+    <button id="btn-precedent" class="icone" title="Précédent (Alt+Gauche)" data-icone="gauche"></button>
+    <button id="btn-suivant" class="icone" title="Suivant (Alt+Droite)" data-icone="droite"></button>
+    <button id="btn-recharger" class="icone" title="Actualiser (F5)" data-icone="recharger"></button>
+    <button id="btn-accueil" class="icone" title="Page d'accueil" data-icone="maison"></button>
+
+    <form id="formulaire-adresse" autocomplete="off">
+      <span id="indicateur-securite" data-icone="loupe"></span>
+      <input id="adresse" type="text" spellcheck="false" placeholder="Rechercher ou saisir une adresse">
+      <div id="suggestions"></div>
+      <button type="button" id="btn-micro" class="icone petite micro" title="Rechercher avec la voix" data-icone="micro"></button>
+      <button type="button" id="btn-surveiller" class="icone petite" title="Surveiller les changements de cette page" data-icone="cloche"></button>
+      <button type="button" id="btn-favori" class="icone petite" title="Ajouter aux favoris (Ctrl+D)" data-icone="etoile"></button>
+    </form>
+
+    <button id="btn-annoter" class="icone" title="Notes et annotations (Ctrl+Maj+A)" data-icone="crayon"></button>
+    <button id="btn-analyser" class="icone" title="Analyser la page" data-icone="analyse"></button>
+    <button id="btn-lecture" class="icone" title="Mode lecture" data-icone="livre"></button>
+    <button id="btn-voix" class="icone" title="Lire la page à voix haute" data-icone="haut-parleur"></button>
+    <button id="btn-partage" class="icone" title="Écran partagé : deux pages côte à côte" data-icone="colonnes"></button>
+    <span class="separateur"></span>
+    <button id="btn-liste-favoris" class="icone" title="Favoris (Ctrl+B)" data-icone="signets"></button>
+    <button id="btn-historique" class="icone" title="Historique (Ctrl+H)" data-icone="horloge"></button>
+    <button id="btn-carte" class="icone" title="Carte des pages visitées" data-icone="carte"></button>
+    <button id="btn-menu" class="icone" title="Paramètres et plus" data-icone="menu"></button>
+  </nav>
+  <div id="progression"><div></div></div>
+  <div id="fil-parcours" class="cache"></div>
+  <div id="barre-similaires" class="cache"></div>
+
+  <div id="barre-favoris"></div>
+
+  <main id="zone">
+    <div id="vues"></div>
+    <div id="lecteur" class="cache"></div>
+
+    <aside id="panneau" class="cache">
+      <div class="panneau-entete">
+        <div class="panneau-onglets">
+          <button data-panneau="annoter"><span data-icone="crayon"></span>Notes</button>
+          <button data-panneau="analyser"><span data-icone="analyse"></span>Analyse</button>
+          <button data-panneau="favoris"><span data-icone="signets"></span>Favoris</button>
+          <button data-panneau="historique"><span data-icone="horloge"></span>Historique</button>
+        </div>
+        <button id="btn-fermer-panneau" class="icone petite" data-icone="fermer" title="Fermer"></button>
+      </div>
+      <div id="panneau-contenu"></div>
+    </aside>
+  </main>
+
+  <!-- petite fenêtre qui s'ouvre sous l'étoile -->
+  <div id="bulle-favori" class="cache">
+    <h3 id="bulle-titre">Favori ajouté</h3>
+    <label for="bulle-nom">Nom</label>
+    <input id="bulle-nom" class="champ">
+    <label for="bulle-dossier">Dossier</label>
+    <input id="bulle-dossier" class="champ" list="liste-dossiers" placeholder="Barre des favoris">
+    <datalist id="liste-dossiers"></datalist>
+    <div class="actions">
+      <button id="bulle-retirer" class="bouton danger petit">Retirer</button>
+      <button id="bulle-ok" class="bouton principal petit">Terminé</button>
+    </div>
+  </div>
+
+  <div id="recherche-page" class="cache">
+    <input id="recherche-texte" placeholder="Rechercher dans la page">
+    <span id="recherche-compte"></span>
+    <button id="recherche-precedent" class="icone petite" data-icone="haut" title="Précédent"></button>
+    <button id="recherche-suivant" class="icone petite" data-icone="bas" title="Suivant"></button>
+    <button id="recherche-fermer" class="icone petite" data-icone="fermer" title="Fermer (Échap)"></button>
+  </div>
+
+  <div id="menu" class="cache">
+    <button data-action="nouvel-onglet"><span data-icone="plus"></span>Nouvel onglet <kbd>Ctrl+T</kbd></button>
+    <button data-action="onglet-prive"><span data-icone="masque"></span>Nouvel onglet privé <kbd>Ctrl+Maj+N</kbd></button>
+    <hr>
+    <button data-action="historique"><span data-icone="horloge"></span>Historique <kbd>Ctrl+H</kbd></button>
+    <button data-action="favoris"><span data-icone="signets"></span>Favoris <kbd>Ctrl+B</kbd></button>
+    <button data-action="annotations"><span data-icone="crayon"></span>Annotations</button>
+    <button data-action="surveillance"><span data-icone="cloche"></span>Pages surveillées</button>
+    <button data-action="carte"><span data-icone="carte"></span>Carte des pages</button>
+    <button data-action="recommandations"><span data-icone="ampoule"></span>Pages recommandées</button>
+    <button data-action="filtrage"><span data-icone="personnes"></span>Filtrage collaboratif</button>
+    <button data-action="statistiques"><span data-icone="graphique"></span>Temps passé</button>
+    <button data-action="rapport"><span data-icone="rapport"></span>Rapport de navigation (PDF)</button>
+    <button data-action="recherche-pages"><span data-icone="document"></span>Rechercher dans mes pages</button>
+    <hr>
+    <div class="menu-zoom">
+      <span>Zoom</span>
+      <button data-action="zoom-moins" title="Réduire">−</button>
+      <span id="niveau-zoom">100 %</span>
+      <button data-action="zoom-plus" title="Agrandir">+</button>
+      <button data-action="zoom-reset" title="Taille normale" data-icone="agrandir"></button>
+    </div>
+    <hr>
+    <button data-action="rechercher"><span data-icone="loupe"></span>Rechercher dans la page <kbd>Ctrl+F</kbd></button>
+    <button data-action="lecture"><span data-icone="livre"></span>Mode lecture</button>
+    <button data-action="voix"><span data-icone="haut-parleur"></span>Lire la page à voix haute</button>
+    <button data-action="partage"><span data-icone="colonnes"></span>Écran partagé</button>
+    <button data-action="capture"><span data-icone="camera"></span>Capture d'écran de la page</button>
+    <button data-action="theme"><span data-icone="lune"></span>Thème clair ou sombre</button>
+    <button data-action="externe"><span data-icone="externe"></span>Ouvrir dans le navigateur système</button>
+    <button data-action="outils"><span data-icone="code"></span>Outils de développement <kbd>F12</kbd></button>
+    <hr>
+    <button data-action="parametres"><span data-icone="reglages"></span>Paramètres</button>
+  </div>
+
+  <!-- menu du clic droit, rempli par renderer.js -->
+  <div id="menu-contextuel" class="cache"></div>
+
+  <div id="toasts"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
